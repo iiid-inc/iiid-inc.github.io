@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  /* Sampled from the TripleID wordmark. */
+  --color-brand-1: #d56438; /* first bar  */
+  --color-brand-2: #c31f3a; /* second bar */
+  --color-brand-3: #9a123a; /* third bar  */
+  --color-brand-id: #680102; /* "ID"      */
+  --color-ink: #231815;
+  --color-ink-soft: #55504d;
+  --color-paper: #ffffff;
+  --color-paper-alt: #faf7f5;
+  --color-rule: #e8e1dd;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+/* Focus ring that stays visible on every interactive element. */
+:where(a, button, summary):focus-visible {
+  outline: 2px solid var(--color-brand-2);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

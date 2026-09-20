@@ -1,0 +1,19 @@
+---
+const parts = [
+  { k: "T cell receptor", d: "The receptor doing the recognizing.", c: "bg-brand-1" },
+  { k: "Peptide", d: "The fragment being recognized.", c: "bg-brand-2" },
+  { k: "HLA", d: "The molecule presenting it.", c: "bg-brand-3" },
+];
+---
+
+<ul class="grid gap-5 sm:grid-cols-3">
+  {
+    parts.map((p) => (
+      <li class="rounded-lg border border-rule bg-paper p-6">
+        <span class:list={["block h-1.5 w-10 rounded-full", p.c]} aria-hidden="true" />
+        <h3 class="mt-4 font-semibold">{p.k}</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-soft">{p.d}</p>
+      </li>
+    ))
+  }
+</ul>

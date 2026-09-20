@@ -1,0 +1,17 @@
+---
+name: Amir Asiaee
+role: Computational Lead
+affiliations:
+  - Assistant Professor of Biostatistics and Biomedical Informatics, Vanderbilt University Medical Center
+photo: ../../assets/amir-asiaee.jpg
+order: 2
+links:
+  - label: Vanderbilt profile
+    href: https://www.vumc.org/biostatistics/person/amir-asiaee
+  - label: Personal site
+    href: https://www.amirasiaee.com/
+  - label: Google Scholar
+    href: https://scholar.google.com/citations?hl=en&user=RrV5LtsAAAAJ
+---
+
+Amir Asiaee builds the computational pipeline behind the company's discovery work: cross-reactivity search across viral and human proteomes, HLA-restricted binding prediction, and the statistical machinery that separates candidate triplets from background. His methodological research is in causal inference and statistical learning for high-dimensional biological data, connecting molecular measurements to interpretable mechanisms in genomics and immunology.

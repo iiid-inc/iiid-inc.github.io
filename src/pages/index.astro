@@ -1,0 +1,101 @@
+---
+import Base from "../layouts/Base.astro";
+import Triplet from "../components/Triplet.astro";
+import { SITE } from "../config";
+---
+
+<Base>
+  <section class="border-b border-rule bg-paper-alt">
+    <div class="mx-auto max-w-5xl px-6 py-20 sm:py-28">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-2">
+        {SITE.legalName}
+      </p>
+      <h1 class="mt-4 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+        Identifying the <span class="text-brand-1">TCR</span>&#8211;<span class="text-brand-2"
+          >peptide</span
+        >&#8211;<span class="text-brand-3">HLA</span> triplets that drive immune disease.
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
+        Three things have to come together for a T cell to attack human tissue: a receptor, a
+        peptide, and the HLA molecule that presents it. Name all three and a hypersensitivity
+        reaction, an autoimmune lesion or a rejected graft stops being idiopathic. Naming all three
+        is what we do.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a
+          href="/keystone/"
+          class="rounded-md bg-brand-id px-5 py-2.5 text-sm font-semibold text-paper transition-opacity hover:opacity-90"
+          >The Keystone Epitope Theory</a
+        >
+        <a
+          href="/publications/"
+          class="rounded-md border border-rule bg-paper px-5 py-2.5 text-sm font-semibold transition-colors hover:border-brand-2 hover:text-brand-2"
+          >Publications</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-6 py-20">
+    <h2 class="text-2xl font-bold tracking-tight">The triplet</h2>
+    <p class="mt-3 max-w-2xl leading-relaxed text-ink-soft">
+      Most immunology reports one element at a time: an HLA risk allele from a genetic association,
+      a T cell clone from a sequencing study, a peptide from a binding assay. The interesting
+      biology lives in the combination.
+    </p>
+    <div class="mt-10"><Triplet /></div>
+  </section>
+
+  <section class="border-t border-rule bg-paper-alt">
+    <div class="mx-auto max-w-5xl px-6 py-20">
+      <div class="grid gap-12 md:grid-cols-[1.15fr_1fr]">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight">What we work on</h2>
+          <p class="mt-4 leading-relaxed text-ink-soft">
+            Our work starts from the Keystone Epitope Theory, set out in two 2026 reviews in
+            <em>Pathogens and Immunity</em>. Persistent, human-adapted pathogens focus immune memory
+            on a small number of conserved epitopes in the tissues where they are controlled. That
+            focusing is protective against the pathogen, and it is also the reason a drug, a graft
+            or a self-protein that resembles one of those epitopes can provoke disease.
+          </p>
+          <p class="mt-4 leading-relaxed text-ink-soft">
+            We search for the resemblances: viral epitope seeds matched against human proteomes
+            under HLA restriction, filtered by what a T cell receptor actually contacts and by where
+            the candidate protein is expressed.
+          </p>
+          <a
+            href="/keystone/"
+            class="mt-6 inline-block text-sm font-semibold text-brand-2 underline decoration-2 underline-offset-4"
+            >Read more about the theory</a
+          >
+        </div>
+
+        <dl class="space-y-6 self-start rounded-lg border border-rule bg-paper p-7">
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wider text-ink-soft">
+              Application areas
+            </dt>
+            <dd class="mt-2 leading-relaxed">
+              Drug hypersensitivity, autoimmunity, transplantation, vaccine design.
+            </dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wider text-ink-soft">Contact</dt>
+            <dd class="mt-2">
+              <a
+                class="font-medium underline decoration-rule underline-offset-4 hover:text-brand-2"
+                href={`mailto:${SITE.email}`}>{SITE.email}</a
+              >
+            </dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wider text-ink-soft">Entity</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">
+              {SITE.incorporation}<br />UEI {SITE.uei}<br />{SITE.location}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</Base>

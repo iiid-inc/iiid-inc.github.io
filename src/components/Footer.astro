@@ -1,0 +1,28 @@
+---
+import { SITE } from "../config";
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-rule bg-paper-alt">
+  <div class="mx-auto max-w-5xl px-6 py-12">
+    <div class="flex flex-col gap-8 sm:flex-row sm:justify-between">
+      <div>
+        <p class="font-semibold">{SITE.legalName}</p>
+        <p class="mt-1 text-sm text-ink-soft">{SITE.tagline}</p>
+      </div>
+
+      <address class="text-sm not-italic text-ink-soft">
+        <p>{SITE.location}</p>
+        <p class="mt-1">
+          <a class="underline decoration-rule underline-offset-4 hover:text-brand-2" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
+        <p><a class="hover:text-brand-2" href={`tel:${SITE.phone.replace(/[^+\d]/g, "")}`}>{SITE.phone}</a></p>
+      </address>
+    </div>
+
+    <div class="mt-10 border-t border-rule pt-6 text-xs text-ink-soft">
+      <p>{SITE.incorporation} UEI {SITE.uei}.</p>
+      <p class="mt-1">&copy; {year} {SITE.legalName}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

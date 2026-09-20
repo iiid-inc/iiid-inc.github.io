@@ -1,0 +1,115 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+const steps = [
+  {
+    n: "01",
+    t: "Seed",
+    d: "Start from an epitope of a persistent, human-adapted pathogen — a herpesvirus, HIV, a virus the immune system has been holding in check for a lifetime.",
+  },
+  {
+    n: "02",
+    t: "Search",
+    d: "Look across human proteomes for peptides that a T cell receptor raised against that seed could also bind, scoring similarity at the receptor-facing positions rather than across the whole peptide.",
+  },
+  {
+    n: "03",
+    t: "Restrict",
+    d: "Keep only candidates that the relevant HLA allele actually presents, using binding prediction and the allele frequencies that matter for the disease in question.",
+  },
+  {
+    n: "04",
+    t: "Localize",
+    d: "Ask where the candidate protein is expressed, and in which cell state. A cross-reactive target only explains a disease if it is present in the tissue the disease damages.",
+  },
+];
+---
+
+<Base
+  title="The Keystone Epitope Theory"
+  description="Persistent, human-adapted pathogens focus immune memory on conserved epitopes in the tissues where they are controlled. The same focusing explains drug hypersensitivity, autoimmunity and graft rejection."
+>
+  <PageHeader
+    eyebrow="Science"
+    title="The Keystone Epitope Theory"
+    lede="A small number of epitopes carry a disproportionate share of the immune system's attention. Finding them explains a great deal that is currently called idiopathic."
+  />
+
+  <div class="mx-auto max-w-3xl px-6 py-16">
+    <div class="space-y-6 text-lg leading-relaxed">
+      <p>
+        The immune system does not distribute its memory evenly. Persistent, human-adapted
+        pathogens &#8212; herpesviruses above all &#8212; focus postnatal immune memory on a small
+        set of conserved epitopes, in the specific tissue niches where those pathogens are
+        controlled. Conservation is not an accident: these are positions where the virus cannot
+        easily mutate without paying a fitness cost, so the response that targets them stays useful
+        for decades.
+      </p>
+      <p>
+        We call those epitopes <strong>keystone epitopes</strong>, after the ecological term. They
+        hold a disproportionate share of the structure around them. Remove one, or imitate one, and
+        a great deal moves.
+      </p>
+      <p>
+        The consequence is that a large, long-lived, tissue-resident T cell population sits waiting
+        for a very specific shape. Anything that presents a close enough copy of that shape
+        inherits the response &#8212; a drug metabolite bound in the HLA groove, a self-protein in
+        an inflamed tissue, a mismatched allele on a transplanted organ. Diseases that look
+        unrelated turn out to share a mechanism.
+      </p>
+    </div>
+
+    <h2 class="mt-16 text-2xl font-bold tracking-tight">Where it applies</h2>
+    <ul class="mt-6 space-y-4 text-lg leading-relaxed">
+      <li class="border-l-2 border-brand-1 pl-5">
+        <strong>Drug hypersensitivity.</strong> The HLA-B*57:01 association with abacavir hypersensitivity
+        is the worked example: a defined allele, a defined drug, a defined T cell response, and a screening
+        test that changed prescribing worldwide. The theory asks which other reactions have the same
+        shape.
+      </li>
+      <li class="border-l-2 border-brand-2 pl-5">
+        <strong>Autoimmunity.</strong> Where a viral epitope and a self-protein are similar enough at
+        the receptor-facing positions, an anti-viral response becomes an anti-self response. Tissue
+        restriction of the self-protein then predicts which tissue is damaged.
+      </li>
+      <li class="border-l-2 border-brand-3 pl-5">
+        <strong>Transplantation.</strong> Pre-existing memory against keystone epitopes can cross-react
+        with mismatched donor HLA, which reframes part of alloreactivity as heterologous immunity rather
+        than a response to something genuinely new.
+      </li>
+      <li class="border-l-2 border-brand-id pl-5">
+        <strong>Vaccine design.</strong> Three principles follow: prioritize epitopes whose substitutions
+        carry a measurable fitness cost, avoid immunogens dominated by mutable targets, and account
+        for presentation context and inhibitory NK signaling when choosing what to include.
+      </li>
+    </ul>
+
+    <h2 class="mt-16 text-2xl font-bold tracking-tight">How we look for triplets</h2>
+    <ol class="mt-8 space-y-7">
+      {
+        steps.map((s) => (
+          <li class="flex gap-5">
+            <span class="mt-0.5 shrink-0 font-mono text-sm font-semibold text-brand-2">{s.n}</span>
+            <div>
+              <h3 class="font-semibold">{s.t}</h3>
+              <p class="mt-1.5 leading-relaxed text-ink-soft">{s.d}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-14 rounded-lg border border-rule bg-paper-alt p-7">
+      <p class="leading-relaxed">
+        The theory is set out in full in two open-access reviews in <em>Pathogens and Immunity</em>,
+        August 2026.
+      </p>
+      <a
+        href="/publications/"
+        class="mt-4 inline-block text-sm font-semibold text-brand-2 underline decoration-2 underline-offset-4"
+        >See the publications</a
+      >
+    </div>
+  </div>
+</Base>

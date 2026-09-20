@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/tripleid-logo.png";
+import { NAV, SITE } from "../config";
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path === href.replace(/\/$/, "");
+---
+
+<header class="border-b border-rule bg-paper/95 backdrop-blur sticky top-0 z-30">
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-6 px-6 py-4">
+    <a href="/" class="shrink-0" aria-label={`${SITE.legalName} home`}>
+      <Image src={logo} alt={`${SITE.brand} logo`} widths={[220, 440]} sizes="150px" class="h-8 w-auto" loading="eager" />
+    </a>
+
+    <nav aria-label="Main">
+      <ul class="flex items-center gap-5 text-sm font-medium sm:gap-7">
+        {
+          NAV.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                class:list={[
+                  "border-b-2 pb-0.5 transition-colors hover:text-brand-2",
+                  isActive(item.href)
+                    ? "border-brand-2 text-brand-2"
+                    : "border-transparent text-ink-soft",
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
