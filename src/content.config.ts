@@ -24,12 +24,16 @@ const publications = defineCollection({
     authors: z.array(z.string()),
     venue: z.string(),
     year: z.number(),
-    date: z.string().optional(),
-    type: z.enum(["article", "review", "chapter", "preprint"]),
-    status: z.enum(["published", "in press", "in proof", "submitted"]).default("published"),
-    openAccess: z.boolean().default(false),
+    // Grouping on the publications page and for the landmark cards on the home page.
+    group: z.enum(["ket", "foundational", "negative", "forthcoming"]),
+    statusLabel: z.string(),
     doi: z.string().optional(),
-    url: z.string().url().optional(),
+    // Explicit link buttons. A PDF button opens an article PDF; "Journal issue"
+    // opens the issue table of contents, not a complete-issue download.
+    buttons: z
+      .array(z.object({ label: z.string(), url: z.string().url() }))
+      .default([]),
+    landmark: z.boolean().default(false),
     order: z.number().default(99),
   }),
 });

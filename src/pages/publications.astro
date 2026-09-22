@@ -2,75 +2,97 @@
 import { getCollection, render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
+import PubButtons from "../components/PubButtons.astro";
 
-const pubs = (await getCollection("publications")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const all = (await getCollection("publications")).sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(
-  pubs.map(async (p) => ({ ...p, Body: (await render(p)).Content })),
+  all.map(async (p) => ({ ...p, Body: (await render(p)).Content })),
 );
+
+const sections = [
+  {
+    key: "ket",
+    title: "Keystone Epitope Theory",
+    lede: "The two reviews that describe the proposed framework. Both are open access.",
+  },
+  {
+    key: "foundational",
+    title: "Foundational studies",
+    lede: "Earlier genetic, clinical, molecular and tissue-level findings by our investigators and collaborators. These studies establish components of the research history; they do not validate every KET mechanism. Some are behind a publisher paywall.",
+  },
+  {
+    key: "negative",
+    title: "Reported negative result",
+    lede: "Results that bound what the current evidence supports.",
+  },
+  {
+    key: "forthcoming",
+    title: "Forthcoming",
+    lede: "Accepted or in production. No public record is available yet.",
+  },
+];
 ---
 
 <Base
   title="Publications"
-  description="Peer-reviewed work from IIID, Inc. on the Keystone Epitope Theory."
+  description="Published work from the investigators behind IIID, Inc., including the two Keystone Epitope Theory reviews."
 >
   <PageHeader
     eyebrow="Research"
     title="Publications"
-    lede="The Keystone Epitope Theory is published in full and open access. Everything below is readable without a subscription unless marked otherwise."
+    lede="The two KET reviews describe the proposed framework. The foundational studies below document earlier findings by our investigators and collaborators."
   />
 
   <div class="mx-auto max-w-3xl px-6 py-16">
-    <ol class="space-y-12">
-      {
-        rendered.map(({ data, Body }) => (
-          <li>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="rounded bg-paper-alt px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-ink-soft">
-                {data.type}
-              </span>
-              {data.openAccess && (
-                <span class="rounded bg-brand-1/10 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-brand-1">
-                  Open access
-                </span>
-              )}
-              {data.status !== "published" && (
-                <span class="rounded bg-brand-3/10 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-brand-3">
-                  {data.status}
-                </span>
-              )}
-            </div>
+    {
+      sections.map((s) => {
+        const items = rendered.filter((p) => p.data.group === s.key);
+        if (items.length === 0) return null;
+        return (
+          <section class="mb-16 last:mb-0">
+            <h2 class="text-2xl font-bold tracking-tight">{s.title}</h2>
+            <p class="mt-2 leading-relaxed text-ink-soft">{s.lede}</p>
 
-            <h2 class="mt-3 text-lg font-bold leading-snug">
-              {data.url ? (
-                <a href={data.url} rel="noopener" class="hover:text-brand-2">
-                  {data.title}
-                </a>
-              ) : (
-                data.title
-              )}
-            </h2>
+            <ol class="mt-8 space-y-10">
+              {items.map(({ data, Body }) => (
+                <li class="border-l-2 border-rule pl-5">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-ink-soft">
+                    {data.statusLabel}
+                  </p>
+                  <h3 class="mt-2 font-bold leading-snug break-words">{data.title}</h3>
+                  <p class="mt-2 text-sm text-ink-soft">
+                    {data.authors.length > 3
+                      ? `${data.authors.slice(0, 3).join(", ")} et al.`
+                      : data.authors.join(", ")}{" "}
+                    ({data.year}). <em>{data.venue}</em>
+                  </p>
+                  <div class="mt-3 text-sm leading-relaxed text-ink-soft">
+                    <Body />
+                  </div>
+                  <PubButtons buttons={data.buttons} />
+                  {data.doi && (
+                    <p class="mt-3 break-all font-mono text-xs text-ink-soft">doi:{data.doi}</p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+        );
+      })
+    }
 
-            <p class="mt-2 text-sm text-ink-soft">{data.authors.join(", ")}</p>
-            <p class="text-sm text-ink-soft">
-              <em>{data.venue}</em>, {data.year}
-            </p>
-
-            <div class="mt-3 leading-relaxed text-ink-soft">
-              <Body />
-            </div>
-
-            {data.doi && (
-              <p class="mt-3 font-mono text-xs text-ink-soft">
-                <a href={`https://doi.org/${data.doi}`} rel="noopener" class="hover:text-brand-2">
-                  doi:{data.doi}
-                </a>
-              </p>
-            )}
-          </li>
-        ))
-      }
-    </ol>
+    <p class="mt-16 border-t border-rule pt-6 text-sm leading-relaxed text-ink-soft">
+      A complete author bibliography for Elizabeth J. Phillips is available at
+      <a
+        href="https://www.ncbi.nlm.nih.gov/myncbi/elizabeth.phillips.1/bibliography/public/?sortby=pubDate&sdirection=descending"
+        rel="noopener"
+        class="underline decoration-rule underline-offset-4 hover:text-brand-2">NCBI</a
+      >, and for Simon Mallal at
+      <a
+        href="https://scholar.google.com/citations?user=c_7R20wAAAAJ&hl=en"
+        rel="noopener"
+        class="underline decoration-rule underline-offset-4 hover:text-brand-2">Google Scholar</a
+      >.
+    </p>
   </div>
 </Base>

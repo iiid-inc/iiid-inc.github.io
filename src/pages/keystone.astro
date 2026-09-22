@@ -1,88 +1,101 @@
 ---
+import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
+
+const sooda = (await getCollection("publications")).find((p) => p.data.group === "negative");
+
+const applications = [
+  {
+    t: "Drug hypersensitivity",
+    c: "border-brand-1",
+    d: "Abacavir provides a defined example of how a drug can change immune recognition. The parent drug binds noncovalently within the HLA-B*57:01 peptide-binding groove and changes the repertoire of presented self peptides. KET asks whether prior immune experience contributes to particular drug-reactive T-cell responses. That proposed connection requires direct testing.",
+  },
+  {
+    t: "Autoimmunity",
+    c: "border-brand-2",
+    d: "The framework asks whether some pathogen-reactive T cells also recognize self peptide-HLA complexes. Sequence similarity alone does not establish cross-reactivity or tissue injury; natural presentation and functional effects must be tested.",
+  },
+  {
+    t: "Transplantation",
+    c: "border-brand-3",
+    d: "The framework examines whether prior microbial exposure helps shape T-cell recognition of donor peptide-HLA complexes. Individual receptor interactions and their contribution to graft injury require direct evidence.",
+  },
+  {
+    t: "Vaccine design",
+    c: "border-brand-id",
+    d: "KET proposes evaluating conserved epitopes together with presentation context, the fitness cost of escape, and other immune interactions. These are research propositions to test in specific vaccine settings.",
+  },
+];
 
 const steps = [
   {
     n: "01",
     t: "Seed",
-    d: "Start from an epitope of a persistent, human-adapted pathogen — a herpesvirus, HIV, a virus the immune system has been holding in check for a lifetime.",
+    d: "Start from an experimentally characterized epitope of a persistent, human-adapted organism, such as a herpesvirus, with a defined HLA restriction and a relevant T-cell response.",
   },
   {
     n: "02",
     t: "Search",
-    d: "Look across human proteomes for peptides that a T cell receptor raised against that seed could also bind, scoring similarity at the receptor-facing positions rather than across the whole peptide.",
+    d: "Prioritize candidate peptides using receptor-facing features and structural context. Computational similarity generates candidates; it does not establish T-cell recognition.",
   },
   {
     n: "03",
     t: "Restrict",
-    d: "Keep only candidates that the relevant HLA allele actually presents, using binding prediction and the allele frequencies that matter for the disease in question.",
+    d: "Use HLA-binding predictions to prioritize candidates, then test binding and natural presentation. Distinguish predicted binding, measured binding, and presentation in cells.",
   },
   {
     n: "04",
-    t: "Localize",
-    d: "Ask where the candidate protein is expressed, and in which cell state. A cross-reactive target only explains a disease if it is present in the tissue the disease damages.",
+    t: "Localize and test",
+    d: "Assess source-protein expression, cell state, and natural peptide presentation in the affected tissue. Test recognition by the same TCR and relevant functional effects before linking a candidate to disease.",
   },
+];
+
+const evidence = [
+  { t: "Prediction", d: "Computational prioritization of a candidate peptide, HLA restriction, or receptor interaction." },
+  { t: "Binding", d: "Measured peptide-HLA binding or receptor binding, with the assay and molecular partners specified." },
+  { t: "Recognition", d: "Demonstrated recognition of the relevant complexes by the same TCR, with appropriate controls." },
+  { t: "Natural presentation", d: "Evidence that relevant cells process and display the candidate peptide-HLA complex." },
+  { t: "Functional effect", d: "A relevant T-cell response, such as activation or cytotoxicity, in a defined experimental system." },
+  { t: "Evidence from affected tissue", d: "Evidence connecting the receptor, presented target, and response in disease-relevant tissue. Causal conclusions require further controls and, where feasible, perturbation." },
 ];
 ---
 
 <Base
-  title="The Keystone Epitope Theory"
-  description="Persistent, human-adapted pathogens focus immune memory on conserved epitopes in the tissues where they are controlled. The same focusing explains drug hypersensitivity, autoimmunity and graft rejection."
+  title="Keystone Epitope Theory"
+  description="Keystone Epitope Theory proposes that persistent, human-adapted organisms repeatedly stimulate selected immune responses within the tissues they occupy. Each disease-specific connection requires direct validation."
 >
   <PageHeader
     eyebrow="Science"
-    title="The Keystone Epitope Theory"
-    lede="A small number of epitopes carry a disproportionate share of the immune system's attention. Finding them explains a great deal that is currently called idiopathic."
+    title="Keystone Epitope Theory"
+    lede="A framework for asking which microbial, self, drug-altered and donor peptide-HLA complexes share T-cell recognition, and whether that recognition contributes to disease."
   />
 
   <div class="mx-auto max-w-3xl px-6 py-16">
     <div class="space-y-6 text-lg leading-relaxed">
       <p>
-        The immune system does not distribute its memory evenly. Persistent, human-adapted
-        pathogens &#8212; herpesviruses above all &#8212; focus postnatal immune memory on a small
-        set of conserved epitopes, in the specific tissue niches where those pathogens are
-        controlled. Conservation is not an accident: these are positions where the virus cannot
-        easily mutate without paying a fitness cost, so the response that targets them stays useful
-        for decades.
+        Keystone Epitope Theory proposes that persistent, human-adapted organisms repeatedly
+        stimulate selected immune responses within the tissues they occupy. We test whether T cells
+        recognizing these microbial peptide-HLA complexes can also recognize particular self,
+        drug-altered, or donor peptide-HLA complexes, and whether that recognition contributes to
+        disease.
       </p>
       <p>
-        We call those epitopes <strong>keystone epitopes</strong>, after the ecological term. They
-        hold a disproportionate share of the structure around them. Remove one, or imitate one, and
-        a great deal moves.
-      </p>
-      <p>
-        The consequence is that a large, long-lived, tissue-resident T cell population sits waiting
-        for a very specific shape. Anything that presents a close enough copy of that shape
-        inherits the response &#8212; a drug metabolite bound in the HLA groove, a self-protein in
-        an inflamed tissue, a mismatched allele on a transplanted organ. Diseases that look
-        unrelated turn out to share a mechanism.
+        The framework generates candidate mechanisms and experiments. Each disease-specific
+        connection requires direct validation.
       </p>
     </div>
 
     <h2 class="mt-16 text-2xl font-bold tracking-tight">Where it applies</h2>
-    <ul class="mt-6 space-y-4 text-lg leading-relaxed">
-      <li class="border-l-2 border-brand-1 pl-5">
-        <strong>Drug hypersensitivity.</strong> The HLA-B*57:01 association with abacavir hypersensitivity
-        is the worked example: a defined allele, a defined drug, a defined T cell response, and a screening
-        test that changed prescribing worldwide. The theory asks which other reactions have the same
-        shape.
-      </li>
-      <li class="border-l-2 border-brand-2 pl-5">
-        <strong>Autoimmunity.</strong> Where a viral epitope and a self-protein are similar enough at
-        the receptor-facing positions, an anti-viral response becomes an anti-self response. Tissue
-        restriction of the self-protein then predicts which tissue is damaged.
-      </li>
-      <li class="border-l-2 border-brand-3 pl-5">
-        <strong>Transplantation.</strong> Pre-existing memory against keystone epitopes can cross-react
-        with mismatched donor HLA, which reframes part of alloreactivity as heterologous immunity rather
-        than a response to something genuinely new.
-      </li>
-      <li class="border-l-2 border-brand-id pl-5">
-        <strong>Vaccine design.</strong> Three principles follow: prioritize epitopes whose substitutions
-        carry a measurable fitness cost, avoid immunogens dominated by mutable targets, and account
-        for presentation context and inhibitory NK signaling when choosing what to include.
-      </li>
+    <ul class="mt-6 space-y-6">
+      {
+        applications.map((a) => (
+          <li class:list={["border-l-2 pl-5", a.c]}>
+            <h3 class="font-semibold">{a.t}</h3>
+            <p class="mt-1.5 leading-relaxed text-ink-soft">{a.d}</p>
+          </li>
+        ))
+      }
     </ul>
 
     <h2 class="mt-16 text-2xl font-bold tracking-tight">How we look for triplets</h2>
@@ -100,9 +113,49 @@ const steps = [
       }
     </ol>
 
-    <div class="mt-14 rounded-lg border border-rule bg-paper-alt p-7">
+    <h2 class="mt-16 text-2xl font-bold tracking-tight">How we assess evidence</h2>
+    <p class="mt-3 leading-relaxed text-ink-soft">
+      These are distinct kinds of evidence. A positive result in one category does not establish the
+      others.
+    </p>
+    <dl class="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+      {
+        evidence.map((e) => (
+          <div class="rounded-lg border border-rule bg-paper-alt p-5">
+            <dt class="font-semibold">{e.t}</dt>
+            <dd class="mt-1.5 text-sm leading-relaxed text-ink-soft">{e.d}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="mt-14 rounded-lg border border-rule p-7">
+      <h2 class="text-lg font-bold tracking-tight">A reported negative result</h2>
+      <p class="mt-3 leading-relaxed text-ink-soft">
+        A reported negative result helps define the limits of current evidence. Sooda and colleagues
+        tested two HLA-B*57:01-restricted EBV-specific TCRs and found that abacavir inhibited their
+        viral recognition but did not cause self-reactivity in the tested system. This is not a
+        demonstration of the proposed viral-to-self cross-reactivity, and it does not exclude every
+        possible receptor-target pair.
+      </p>
+      {
+        sooda && (
+          <p class="mt-4 text-sm">
+            <a
+              href={sooda.data.buttons[0]?.url}
+              rel="noopener"
+              class="font-semibold text-brand-2 underline decoration-2 underline-offset-4"
+            >
+              Sooda et al. 2022
+            </a>
+          </p>
+        )
+      }
+    </div>
+
+    <div class="mt-10 rounded-lg border border-rule bg-paper-alt p-7">
       <p class="leading-relaxed">
-        The theory is set out in full in two open-access reviews in <em>Pathogens and Immunity</em>,
+        The framework is set out in full in two open-access reviews in <em>Pathogens and Immunity</em>,
         August 2026.
       </p>
       <a

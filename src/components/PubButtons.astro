@@ -1,0 +1,22 @@
+---
+interface Props { buttons: { label: string; url: string }[] }
+const { buttons } = Astro.props;
+---
+
+{
+  buttons.length > 0 && (
+    <ul class="mt-3 flex flex-wrap gap-x-2 gap-y-2">
+      {buttons.map((b) => (
+        <li>
+          <a
+            href={b.url}
+            rel="noopener"
+            class="inline-block rounded border border-rule px-2.5 py-1 text-xs font-medium text-ink-soft transition-colors hover:border-brand-2 hover:text-brand-2"
+          >
+            {b.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

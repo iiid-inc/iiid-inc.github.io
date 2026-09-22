@@ -5,7 +5,7 @@ export const SITE = {
   url: "https://iiid.us",
   tagline: "Identifying TCR–peptide–HLA triplets.",
   description:
-    "IIID, Inc. identifies the T cell receptor, peptide and HLA triplets that drive hypersensitivity, autoimmunity and transplant rejection.",
+    "IIID, Inc. investigates which T-cell receptor, peptide and HLA combinations contribute to drug hypersensitivity, autoimmunity and transplant injury.",
   email: "mail@iiid.us",
   phone: "+1 (615) 305 8384",
   location: "Franklin, Tennessee, USA",
