@@ -24,9 +24,9 @@ const rendered = await Promise.all(
               <Image
                 src={data.photo}
                 alt={data.name}
-                widths={[180, 360]}
+                widths={[180, 360, 540]}
                 sizes="180px"
-                class="w-full max-w-[180px] rounded-lg border border-rule object-cover"
+                class="aspect-[4/5] w-full max-w-[180px] rounded-lg border border-rule object-cover"
               />
             ) : (
               <div class="aspect-[4/5] w-full max-w-[180px] rounded-lg border border-rule bg-paper-alt" />
