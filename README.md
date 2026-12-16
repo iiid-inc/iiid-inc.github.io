@@ -36,6 +36,9 @@ To add a publication: drop a `.md` file in `src/content/publications/`. Set
 `order` for position, `openAccess: true` for the badge, and `status` to one of
 `published`, `in press`, `in proof`, `submitted`.
 
+To host an article PDF (open-access licenses only): put it in `public/papers/` and
+add a `PDF` button with `url: /papers/<file>.pdf`.
+
 ## Deployment
 
 Push to `main`. The workflow in `.github/workflows/deploy.yml` builds and
