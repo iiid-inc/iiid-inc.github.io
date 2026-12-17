@@ -16,9 +16,9 @@ const sections = [
     lede: "The two reviews that describe the proposed framework. Both are open access.",
   },
   {
-    key: "reviews",
-    title: "Reviews of immune-mediated tissue injury",
-    lede: "Broader reviews of how immune responses injure tissue, with Keystone Epitope Theory considered as one testable hypothesis. Both are open access.",
+    key: "applications",
+    title: "Applications to disease",
+    lede: "Two reviews that take the framework into specific diseases: drug hypersensitivity and multiple sclerosis, and tissue injury after immune checkpoint blockade. Each sets Keystone Epitope Theory beside other explanations and describes how to test it. Both are open access.",
   },
   {
     key: "foundational",
@@ -40,12 +40,12 @@ const sections = [
 
 <Base
   title="Publications"
-  description="Published work from the investigators behind IIID, Inc., including the two Keystone Epitope Theory reviews."
+  description="Published work from the investigators behind IIID, Inc., including the Keystone Epitope Theory reviews and their applications to disease."
 >
   <PageHeader
     eyebrow="Research"
     title="Publications"
-    lede="The two KET reviews describe the proposed framework. Two further reviews cover immune-mediated tissue injury more broadly. The foundational studies below document earlier findings by our investigators and collaborators."
+    lede="The two KET reviews describe the proposed framework. Two further reviews apply it to disease. The foundational studies below document earlier findings by our investigators and collaborators."
   />
 
   <div class="mx-auto max-w-3xl px-6 py-16">
@@ -54,7 +54,7 @@ const sections = [
         const items = rendered.filter((p) => p.data.group === s.key);
         if (items.length === 0) return null;
         return (
-          <section class="mb-16 last:mb-0">
+          <section id={s.key} class="mb-16 scroll-mt-24 last:mb-0">
             <h2 class="text-2xl font-bold tracking-tight">{s.title}</h2>
             <p class="mt-2 leading-relaxed text-ink-soft">{s.lede}</p>
 
@@ -71,7 +71,7 @@ const sections = [
                       : data.authors.join(", ")}{" "}
                     ({data.year}). <em>{data.venue}</em>
                   </p>
-                  <div class="mt-3 text-sm leading-relaxed text-ink-soft">
+                  <div class="mt-3 text-sm leading-relaxed text-ink-soft [&_a]:underline [&_a]:decoration-rule [&_a]:underline-offset-4">
                     <Body />
                   </div>
                   <PubButtons buttons={data.buttons} />

@@ -14,7 +14,7 @@ const applications = [
   {
     t: "Autoimmunity",
     c: "border-brand-2",
-    d: "The framework asks whether some pathogen-reactive T cells also recognize self peptide-HLA complexes. Sequence similarity alone does not establish cross-reactivity or tissue injury; natural presentation and functional effects must be tested.",
+    d: "The framework asks whether some pathogen-reactive T cells also recognize self peptide-HLA complexes. Sequence similarity alone does not establish cross-reactivity or tissue injury; natural presentation and functional effects must be tested. Multiple sclerosis is a worked example: Epstein-Barr virus is a candidate lifelong antigen source, and different HLA alleles are associated with T-cell specificity and with control of the virus.",
   },
   {
     t: "Transplantation",
@@ -22,8 +22,13 @@ const applications = [
     d: "The framework examines whether prior microbial exposure helps shape T-cell recognition of donor peptide-HLA complexes. Individual receptor interactions and their contribution to graft injury require direct evidence.",
   },
   {
-    t: "Vaccine design",
+    t: "Immune checkpoint toxicity",
     c: "border-brand-id",
+    d: "Checkpoint inhibitors release antitumor T cells and can also injure healthy tissue, including the heart and lungs. The framework asks whether some of the responding memory T cells were first selected by a persistent microbe. Memory from earlier tissue injury and new priming during treatment are alternative explanations to test alongside it.",
+  },
+  {
+    t: "Vaccine design",
+    c: "border-brand-1",
     d: "KET proposes evaluating conserved epitopes together with presentation context, the fitness cost of escape, and other immune interactions. These are research propositions to test in specific vaccine settings.",
   },
 ];
@@ -156,7 +161,17 @@ const evidence = [
     <div class="mt-10 rounded-lg border border-rule bg-paper-alt p-7">
       <p class="leading-relaxed">
         The framework is set out in full in two open-access reviews in <em>Pathogens and Immunity</em>,
-        August 2026.
+        August 2026. Two further open-access reviews apply it to disease: <a
+          href="https://doi.org/10.1016/j.jaut.2026.103658"
+          rel="noopener"
+          class="underline decoration-rule underline-offset-4 hover:text-brand-2"
+          >drug hypersensitivity and multiple sclerosis</a
+        > in the <em>Journal of Autoimmunity</em>, and <a
+          href="https://doi.org/10.1016/j.it.2026.11.009"
+          rel="noopener"
+          class="underline decoration-rule underline-offset-4 hover:text-brand-2"
+          >tissue injury after immune checkpoint blockade</a
+        > in <em>Trends in Immunology</em>.
       </p>
       <a
         href="/publications/"

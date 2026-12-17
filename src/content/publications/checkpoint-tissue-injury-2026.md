@@ -3,7 +3,7 @@ title: "Assigning mechanisms of tissue injury after immune checkpoint blockade"
 authors: ["Mallal S", "Asiaee A", "Mukherjee E", "Phillips EJ", "Johnson D", "Balko J"]
 venue: "Trends Immunol, in press"
 year: 2026
-group: reviews
+group: applications
 statusLabel: "Peer-reviewed review, corrected proof"
 doi: "10.1016/j.it.2026.11.009"
 order: 1

@@ -25,7 +25,7 @@ const publications = defineCollection({
     venue: z.string(),
     year: z.number(),
     // Grouping on the publications page and for the landmark cards on the home page.
-    group: z.enum(["ket", "reviews", "foundational", "negative", "forthcoming"]),
+    group: z.enum(["ket", "applications", "foundational", "negative", "forthcoming"]),
     statusLabel: z.string(),
     doi: z.string().optional(),
     // Explicit link buttons. A PDF button opens an article PDF; "Journal issue"

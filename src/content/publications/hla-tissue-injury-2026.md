@@ -3,7 +3,7 @@ title: "From HLA association to tissue injury: lessons from drug hypersensitivit
 authors: ["Mallal S", "Asiaee A", "Phillips E"]
 venue: "J Autoimmun 165:103658"
 year: 2026
-group: reviews
+group: applications
 statusLabel: "Peer-reviewed review"
 doi: "10.1016/j.jaut.2026.103658"
 order: 2
